@@ -1,47 +1,95 @@
-OUR OFFICIAL WEBSITE (not updatet yet)
-https://aesthetic-churros-426291.netlify.app/
 # ASCEND — Reverse Reverb Riser
 
-ASCEND is an original JUCE/C++17 audio effect designed to help music producers create powerful reverse-reverb risers, atmospheric transitions, and cinematic build-ups directly inside their DAW.
+**ASCEND** is a JUCE/C++17 audio effect for creating reverse-reverb risers, atmospheric transitions, and cinematic build-ups directly inside your DAW.
 
-Featuring four distinct presets, an editable rise envelope, buffered audio capture, real-time input processing, and high-quality WAV export options, ASCEND gives producers a flexible way to transform audio material into evolving transitions. Its VST3 and standalone targets make it suitable for different production workflows.
+> Capture audio. Shape the rise. Preview it. Export your transition.
 
-Built with C++17 and JUCE, ASCEND combines custom digital signal processing with a dedicated interface designed around a straightforward workflow: capture audio, shape the rise, preview the result, and export the generated riser.
+- **Website:** https://aesthetic-churros-426291.netlify.app/
+- **Repository:** https://github.com/pascal-arch/ASCEND
+- **Plugin format:** VST3
+- **Also available as:** Standalone application
 
-**Key features:** CLASSIC, PHONE, CHORUS, and TREMOLO presets; adjustable riser duration; host-tempo support; mono and stereo WAV export; and VST3 integration for compatible DAWs.
+## Overview
 
-ASCEND is an original audio-plugin project developed for creative sound design and music production. The repository includes the source code, build instructions, testing information, installation guidance, and documentation of current limitations.
-Install in FL Studio
+ASCEND turns captured audio into an evolving riser using a dedicated workflow and custom DSP. Choose a preset, adjust the duration and rise envelope, preview the result, and export it as a WAV file.
 
-1. Copy the complete ASCEND.vst3 bundle folder to `C:\Program Files\Common Files\VST3\` (administrator permissions may be required), or use a custom VST3 directory you already scan.
-2. Open FL Studio and go to **Options → Manage plugins**.
-3. Verify that the VST3 directory is included, then run **Find installed plugins** / a full rescan.
-4. Search the plugin list for **ASCEND** and load it as an effect on an audio or mixer insert.
-5. Play the track for a moment so ASCEND has input history, choose the riser duration/preset, then press **LISTEN**. The most recent captured segment is rendered and played as a riser. In Standalone, choose an audio input or use **LOAD AUDIO**.
-6. Press **EXPORT WAV** to save the generated render. The exported WAV contains the generated riser rather than the live input.
+The project includes source code, build guidance, testing information, installation instructions, and notes about current limitations.
 
-If FL Studio does not see the plugin, remove duplicate old copies of ASCEND.vst3, verify that the bundle folder is intact, confirm that you built x64, and run another plugin scan. If the VST3 fails to load, first rebuild with the same JUCE source and Visual Studio toolchain used for configuration.
+## Features
 
-## Build only the dependency-free DSP tests
+- Four built-in sound-design presets: **CLASSIC**, **PHONE**, **CHORUS**, and **TREMOLO**
+- Adjustable riser duration, up to 8 seconds
+- Host-tempo support for tempo-aware modulation
+- Real-time input capture and audio-file loading in Standalone
+- Preview generated risers before exporting
+- WAV export in mono or stereo
+- VST3 integration for compatible DAWs
+- Dependency-free DSP tests for core rendering and WAV output
 
-This does not need JUCE, a DAW, or network access:
+## Presets
 
+| Preset | Character |
+| --- | --- |
+| **CLASSIC** | Balanced reverse-reverb build with a smooth rise |
+| **PHONE** | More aggressive band limiting and light saturation when FX is enabled |
+| **CHORUS** | Modulated delay and controlled stereo-width processing when FX is enabled |
+| **TREMOLO** | Rhythm-division-synchronised amplitude modulation when FX is enabled |
 
-The tests cover the rising envelope, 44.1/48/88.2/96 kHz, several block sizes, mono and stereo buffers, silence, an impulse, four different preset renders, bounded finite output, direct file-import-to-render flow, and WAV headers/channel layout/sample rate for PCM16, PCM24 mono, and float32 stereo.
+## Install in FL Studio
 
-## Preset behaviour
+1. Copy the complete `ASCEND.vst3` bundle folder to `C:\\Program Files\\Common Files\\VST3\\`, or to another VST3 directory that FL Studio scans.
+2. Open **Options → Manage plugins**.
+3. Confirm that the VST3 directory is included, then run **Find installed plugins** or a full rescan.
+4. Search for **ASCEND** and load it as an effect on an audio or mixer insert.
+5. Play audio briefly so ASCEND has input history. Choose a preset and duration, then press **LISTEN**. The most recently captured segment is rendered and played as a riser.
+6. Press **EXPORT WAV** to save the generated riser. The exported file contains the generated effect, not the live input.
 
-- **CLASSIC:** balanced reverse-reverb build with a smooth rise.
-- **PHONE:** more aggressive band limiting and light saturation when FX is enabled.
-- **CHORUS:** modulated delay and controlled stereo-width processing when FX is enabled.
-- **TREMOLO:** rhythm-division-synchronised amplitude modulation when FX is enabled.
+### Standalone workflow
 
-These are original DSP implementations and UI assets; no TEMPL8 code, artwork, or logo is included.
+Open the standalone application, select an audio input or use **LOAD AUDIO**, configure the riser, preview it, and press **EXPORT WAV** to save the result.
+
+### If ASCEND does not appear in FL Studio
+
+- Remove duplicate or outdated copies of `ASCEND.vst3`.
+- Make sure the full bundle folder is intact.
+- Confirm that you built the 64-bit version.
+- Run another plugin scan.
+- If the plugin fails to load, rebuild with the same JUCE source and Visual Studio toolchain used during configuration.
+
+## Build and tests
+
+The repository includes dependency-free DSP tests that can be built without JUCE, a DAW, or network access.
+
+The tests cover:
+
+- Rising-envelope behaviour
+- Sample rates of 44.1, 48, 88.2, and 96 kHz
+- Multiple audio block sizes
+- Mono and stereo buffers
+- Silence and impulse inputs
+- Rendering across all four presets
+- Finite, bounded output
+- Direct file-import-to-render flow
+- WAV headers, channel layouts, sample rates, and PCM16, PCM24 mono, and float32 stereo output
+
+**Build status note:** In the environment documented for this project, the standalone DSP tests were compiled and run, but the JUCE plugin and Standalone targets could not be configured or built. No Windows, VST3-host, or FL Studio load result is claimed.
 
 ## Known limitations
 
-- This is a buffered riser tool, not a fully automatic transient detector or a tempo-locked arrangement generator. The selected riser duration is capped at 8 seconds; if the history contains less audio than requested, the available segment is used.
-- The preview is triggered by LISTEN or LOAD AUDIO and is mixed into the plugin output. Since the plugin is inserted on a live track, preview playback can overlap the live signal; use RAW for exact dry passthrough or disable FX for uncoloured live pass-through.
-- The audio-file resampler is a lightweight linear interpolator intended for preview/sample conversion, not a mastering-grade offline sample-rate converter.
-- The supplied environment had no network access to GitHub. The standalone DSP tests were compiled and run here, but the JUCE plugin/Standalone targets could not be configured or built in that environment. No Windows, VST3-host, or FL Studio load result is claimed.
-- JUCE licensing is not bundled or relicensed by this project. Check JUCE's licence terms before distributing binaries.
+- ASCEND is a buffered riser tool, not an automatic transient detector or full arrangement generator.
+- The selected riser duration is capped at 8 seconds. If the audio history contains less audio than requested, the available segment is used.
+- Preview playback is triggered by **LISTEN** or **LOAD AUDIO** and is mixed into the plugin output. When inserted on a live track, preview audio can overlap the live signal. Use **RAW** for exact dry passthrough or disable FX for uncoloured live pass-through.
+- The audio-file resampler uses lightweight linear interpolation for preview and sample-rate conversion; it is not a mastering-grade offline resampler.
+- JUCE licensing is not bundled or changed by this project. Review JUCE's licence terms before distributing builds.
+
+## Project notes
+
+ASCEND uses original DSP implementations and UI assets. No TEMPL8 code, artwork, or logo is included.
+
+## Feedback
+
+Found a bug or have an idea for a feature? Open an issue in the [GitHub repository](https://github.com/pascal-arch/ASCEND/issues).
+
+---
+
+*ASCEND — shape the rise.*
